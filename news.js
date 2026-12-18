@@ -57,8 +57,7 @@
           card.append(element('span', [entry.category, dateLabel(entry.date || '')].filter(Boolean).join(' · '), 'eyebrow'),element('h3',entry.title),element('p',entry.summary || ''),element('span','Leggi la notizia','news-action'));
           return card;
         });
-        const archive = element('a','Archivio e rassegna stampa','news-card'); archive.href = 'news-e-rassegna-stampa.html#archivio';
-        home.replaceChildren(...cards,archive);
+        home.replaceChildren(...cards);
       }
     })
     .catch(() => {

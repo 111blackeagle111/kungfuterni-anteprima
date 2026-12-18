@@ -18,8 +18,32 @@ if (menuButton && menu) {
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape' && menu.classList.contains('open')) { closeMenu(); menuButton.focus(); }
   });
-  window.matchMedia('(max-width:800px)').addEventListener('change', closeMenu);
+  window.matchMedia('(max-width:1150px)').addEventListener('change', closeMenu);
 }
+const venueLink = document.querySelector('.venue-open');
+const viewer = document.querySelector('.venue-viewer');
+if (venueLink && viewer?.showModal) {
+  const panel = viewer.querySelector('#venue-images');
+  const zoom = viewer.querySelector('.venue-zoom');
+  venueLink.setAttribute('aria-haspopup', 'dialog');
+  function setFit(fit) {
+    panel.classList.toggle('fit', fit);
+    zoom.textContent = fit ? 'Ingrandisci' : 'Adatta allo schermo';
+    panel.scrollTo(0, 0);
+  }
+  venueLink.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    if (!panel.firstChild) panel.append(venueLink.querySelector('img').cloneNode());
+    viewer.showModal();
+    setFit(window.matchMedia('(min-width: 768px)').matches);
+  });
+  zoom.addEventListener('click', () => setFit(!panel.classList.contains('fit')));
+  viewer.addEventListener('click', event => {
+    if (event.target === viewer) viewer.close();
+  });
+}
+
 const filters = document.querySelectorAll('[data-filter]');
 filters.forEach(button => button.addEventListener('click', () => {
   filters.forEach(filter => {
