@@ -43,7 +43,7 @@
             const image = element('img'); image.src = imageURL; image.alt = entry.title; image.loading = 'lazy'; image.className = 'cms-news-image'; a.append(image); section.append(a);
           }
           const linkURL = safeURL(entry.link);
-          if (linkURL) { const a = element('a', 'Scopri di più', 'text-link'); a.href = linkURL; section.append(a); }
+          if (linkURL) { const a = element('a', 'Scopri di più', 'text-link'); a.href = linkURL; if (/\.(?:pdf|jpe?g|png|webp|gif|svg|heic|mp4|webm|mov|mp3|wav|ogg|docx?|xlsx?|pptx?|zip)$/i.test(new URL(linkURL, location.href).pathname) || new URL(linkURL, location.href).pathname.includes('/assets/')) { a.target = '_blank'; a.rel = 'noopener'; } section.append(a); }
           return section;
         });
         full.replaceChildren(...(sections.length ? sections : [element('p', 'Non ci sono nuove notizie o eventi pubblicati.') ]));

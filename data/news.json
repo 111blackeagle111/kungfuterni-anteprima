@@ -21,5 +21,15 @@
     "body": "Il planning raccoglie gare, esami di passaggio di grado, stage e appuntamenti dell’anno. Consulta date, orari e sedi nella locandina e contatta i maestri per partecipare.",
     "image": "assets/planning-2026-2027.jpg",
     "link": "assets/planning-2026-2027.jpg"
+  },
+  {
+    "id": "bilancio-stagione-2025-2026",
+    "title": "La stagione 2025/2026: risultati e rassegna stampa",
+    "date": "2026-09-16",
+    "category": "News",
+    "published": true,
+    "summary": "Il percorso della squadra tra gare nazionali, confronti internazionali e crescita in palestra.",
+    "body": "Un anno di allenamenti e competizioni, dalle gare nazionali di Perugia e Morlupo alla Champion Cup di Sora e all’Acropolis International di Atene. Nel resoconto dei maestri, i risultati della squadra si affiancano alla crescita degli allievi.\n\nLeggi il racconto della stagione e consulta la rassegna stampa completa.",
+    "link": "stagione-2025-2026.html"
   }
 ]
